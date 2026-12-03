@@ -1,0 +1,34 @@
+{% url 'pages:home' %}
+{% url 'students:list' %}
+{% url 'teachers:list' %}
+{% url 'pages:about' %}
+{% for message in messages %}
+
+    <p class="message {{ message.tags }}">
+
+        {{ message }}
+
+    </p>
+
+{% endfor %}
+{% if user.is_authenticated %}
+
+    <span>Bonjour {{ user.username }}</span>
+
+    <form method="post" action="{% url 'accounts:logout' %}">
+
+        {% csrf_token %}
+
+        <button type="submit">Se déconnecter</button>
+
+    </form>
+
+{% else %}
+
+    <a href="{% url 'accounts:login' %}">
+
+        Se connecter
+
+    </a>
+
+{% endif %}

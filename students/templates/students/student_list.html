@@ -1,0 +1,9 @@
+<a href="{% url 'students:detail' student.id %}">
+    {{ student.first_name }}
+</a>
+{% url 'students:by_class' student.classe %}
+<a href="{% url 'students:create' %}">
+
+    Inscrire un étudiant
+
+</a>
